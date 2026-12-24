@@ -94,21 +94,48 @@
     catch(e){ mark(cell,'err'); showToast('Send failed','err'); }
   }
 
-  // convert gif -> svga, then play on the sender's seat (everyone sees it)
+  var CONV_URL = 'https://raw.githubusercontent.com/gokuls456/hulk-assets/master/conv_base.txt';
+
+  // make sure we know the converter address (fetch on demand if the tap beat the initial load)
+  function ensureConv(){
+    if(CONV) return Promise.resolve(CONV);
+    return fetch(CONV_URL + '?t=' + Date.now())
+      .then(function(r){ return r.ok ? r.text() : ''; })
+      .then(function(t){ CONV = (t||'').trim(); return CONV; })
+      .catch(function(){ return ''; });
+  }
+
+  function convertOnce(gif){
+    return fetch(CONV + '/conv?gif=' + encodeURIComponent(gif) + '&name=' + encodeURIComponent('gif'))
+      .then(function(r){ if(!r.ok) throw 0; return r.text(); })
+      .then(function(u){ u = (u||'').trim(); if(u.indexOf('http')!==0) throw 0; return u; });
+  }
+
+  // convert gif -> svga, then play on the sender's seat (everyone sees it).
+  // waits for the converter address and auto-retries transient tunnel blips.
   function seatSend(p, cell){
-    if(!CONV){ chatSend(p, cell); return; }   // graceful fallback
     mark(cell,'busy');
     showToast('Converting…','busy');
-    fetch(CONV + '/conv?gif=' + encodeURIComponent(p.gif) + '&name=' + encodeURIComponent('gif'))
-      .then(function(r){ if(!r.ok) throw 0; return r.text(); })
-      .then(function(u){
-        u = (u||'').trim();
-        if(u.indexOf('http')!==0) throw 0;
-        HulkGif.sendSeatGif(u, 'gif');
-        mark(cell,'ok');
-        showToast('On your seat ✓');
-      })
-      .catch(function(){ mark(cell,'err'); showToast('Convert failed','err'); });
+    ensureConv().then(function(base){
+      if(!base){ chatSend(p, cell); return; }   // converter truly offline -> chat fallback
+      var tries = 0;
+      (function attempt(){
+        tries++;
+        convertOnce(p.gif).then(function(u){
+          HulkGif.sendSeatGif(u, 'gif');
+          mark(cell,'ok');
+          showToast('On your seat ✓');
+        }).catch(function(){
+          if(tries < 3){
+            showToast('Converting… (retry '+tries+')','busy');
+            setTimeout(attempt, 700);
+          } else {
+            mark(cell,'err');
+            showToast('Convert failed','err');
+          }
+        });
+      })();
+    });
   }
 
   function render(items){
