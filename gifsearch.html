@@ -15,9 +15,17 @@
   .x{padding:10px 12px;border-radius:12px;background:#222831;color:#9aa0a6;border:none;font-size:15px}
   .hint{color:#8a9099;font-size:12px;margin:8px 2px 0}
   #grid{columns:2;column-gap:8px;padding:8px 12px 24px}
-  .cell{position:relative;margin:0 0 8px;break-inside:avoid}
+  .cell{position:relative;margin:0 0 8px;break-inside:avoid;border-radius:10px;transition:transform .12s}
   .cell img{width:100%;border-radius:10px;display:block;background:#171a1f;cursor:pointer}
-  .cell img:active{outline:3px solid #36c26b}
+  /* persistent selection + state feedback on the tapped tile */
+  .cell.sel{outline:3px solid #36c26b;outline-offset:-3px;transform:scale(.97)}
+  .cell.busy{outline-color:#2a7fff}
+  .cell.busy::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.4);border-radius:10px;z-index:1}
+  .cell.busy::before{content:'';position:absolute;top:50%;left:50%;width:28px;height:28px;margin:-14px 0 0 -14px;
+    border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;z-index:2}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cell.ok{outline-color:#36c26b}
+  .cell.err{outline-color:#ff5a5a}
   .chat{position:absolute;top:6px;right:6px;width:30px;height:30px;border:none;border-radius:50%;
         background:rgba(13,15,18,.72);color:#e8eaed;font-size:15px;line-height:30px;text-align:center;cursor:pointer}
   .empty{color:#6b7177;text-align:center;padding:40px 20px;font-size:14px}
@@ -73,15 +81,23 @@
              prev: (im.fixed_width_small && im.fixed_width_small.url) || (im.fixed_height_small && im.fixed_height_small.url) || thumb };
   }
 
+  // highlight state on the tapped tile (clears any previous selection)
+  function mark(cell, state){
+    var cells = document.querySelectorAll('.cell');
+    for(var i=0;i<cells.length;i++){ cells[i].className='cell'; }
+    if(cell){ cell.classList.add('sel'); if(state) cell.classList.add(state); }
+  }
+
   // send to chat (image message channel)
-  function chatSend(p){
-    try{ HulkGif.sendGif(p.thumb, p.gif); showToast('Sent to chat ✓'); }
-    catch(e){ showToast('Send failed','err'); }
+  function chatSend(p, cell){
+    try{ HulkGif.sendGif(p.thumb, p.gif); mark(cell,'ok'); showToast('Sent to chat ✓'); }
+    catch(e){ mark(cell,'err'); showToast('Send failed','err'); }
   }
 
   // convert gif -> svga, then play on the sender's seat (everyone sees it)
-  function seatSend(p){
-    if(!CONV){ chatSend(p); return; }   // graceful fallback
+  function seatSend(p, cell){
+    if(!CONV){ chatSend(p, cell); return; }   // graceful fallback
+    mark(cell,'busy');
     showToast('Converting…','busy');
     fetch(CONV + '/conv?gif=' + encodeURIComponent(p.gif) + '&name=' + encodeURIComponent('gif'))
       .then(function(r){ if(!r.ok) throw 0; return r.text(); })
@@ -89,9 +105,10 @@
         u = (u||'').trim();
         if(u.indexOf('http')!==0) throw 0;
         HulkGif.sendSeatGif(u, 'gif');
+        mark(cell,'ok');
         showToast('On your seat ✓');
       })
-      .catch(function(){ showToast('Convert failed','err'); });
+      .catch(function(){ mark(cell,'err'); showToast('Convert failed','err'); });
   }
 
   function render(items){
@@ -102,9 +119,9 @@
       if(!p.gif) return;
       var cell = document.createElement('div'); cell.className='cell';
       var img = document.createElement('img'); img.src = p.prev;
-      img.onclick = function(){ seatSend(p); };
+      img.onclick = function(){ seatSend(p, cell); };
       var cb = document.createElement('button'); cb.className='chat'; cb.textContent='💬'; cb.title='Send to chat';
-      cb.onclick = function(ev){ ev.stopPropagation(); chatSend(p); };
+      cb.onclick = function(ev){ ev.stopPropagation(); chatSend(p, cell); };
       cell.appendChild(img); cell.appendChild(cb);
       grid.appendChild(cell);
     });
