@@ -8,5 +8,35 @@
     "name": "HULK",
     "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/hulk_logo.png",
     "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/hulk.svga"
+  },
+  {
+    "name": "ஆறுதல்",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/vad_console.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/vad_console.svga"
+  },
+  {
+    "name": "இன்னும் எத்தனை கொடுமை",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/vad_kodumai.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/vad_kodumai.svga"
+  },
+  {
+    "name": "வடிவேலு",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/vad_surprise.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/vad_surprise.svga"
+  },
+  {
+    "name": "ஹல்க் கோபம்",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/hulk_angry.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/hulk_angry.svga"
+  },
+  {
+    "name": "சோகம்",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/vad_sad.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/vad_sad.svga"
+  },
+  {
+    "name": "ஹல்க் மீம்",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/hulk_meme.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/hulk_meme.svga"
   }
 ]
