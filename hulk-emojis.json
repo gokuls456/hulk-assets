@@ -64,5 +64,12 @@
     "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic3.svga",
     "emojiCategory": "HULK",
     "style": "normal"
+  },
+  {
+    "name": "My Pic 4",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic4.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic4.svga",
+    "emojiCategory": "HULK",
+    "style": "normal"
   }
 ]
