@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GIF Search</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0d0f12;color:#e8eaed;font-family:-apple-system,Roboto,Segoe UI,sans-serif}
+  .top{position:sticky;top:0;background:#0d0f12;padding:12px 12px 8px;z-index:5}
+  .row{display:flex;gap:8px;align-items:center}
+  input{flex:1;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid #2a2f36;background:#171a1f;color:#fff;outline:none}
+  input:focus{border-color:#36c26b}
+  .x{padding:10px 12px;border-radius:12px;background:#222831;color:#9aa0a6;border:none;font-size:15px}
+  .hint{color:#8a9099;font-size:12px;margin:8px 2px 0}
+  #grid{columns:2;column-gap:8px;padding:8px 12px 24px}
+  #grid img{width:100%;margin:0 0 8px;border-radius:10px;display:block;background:#171a1f;cursor:pointer}
+  #grid img:active{outline:3px solid #36c26b}
+  .empty{color:#6b7177;text-align:center;padding:40px 20px;font-size:14px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#36c26b;color:#06230f;
+         padding:10px 18px;border-radius:20px;font-weight:600;opacity:0;transition:.2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .brand{color:#5a6069;font-size:10px;text-align:center;padding:0 0 14px}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="row">
+      <input id="q" placeholder="Search GIFs… (hulk, goku, happy)" autocomplete="off">
+      <button class="x" onclick="closeDlg()">Close</button>
+    </div>
+    <div class="hint">Tap a GIF to send it to the room — everyone sees it.</div>
+  </div>
+  <div id="grid"></div>
+  <div class="brand">Powered by GIPHY</div>
+  <div class="toast" id="toast">Sent ✓</div>
+
+<script>
+  var KEY = new URLSearchParams(location.search).get('k') || '';
+  var grid = document.getElementById('grid');
+  var q = document.getElementById('q');
+  var toast = document.getElementById('toast');
+  var timer = null, lastReq = 0;
+
+  function closeDlg(){ try{ HulkGif.close(); }catch(e){} }
+
+  function showToast(t){ toast.textContent=t; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},1200); }
+
+  function pick(g){
+    var im = g.images;
+    var gif = (im.downsized && im.downsized.url) || (im.fixed_height && im.fixed_height.url) || (im.original && im.original.url);
+    var thumb = (im.fixed_height_small_still && im.fixed_height_small_still.url)
+             || (im.fixed_width_small_still && im.fixed_width_small_still.url) || gif;
+    return { gif: gif.split('?')[0], thumb: thumb.split('?')[0],
+             prev: (im.fixed_width_small && im.fixed_width_small.url) || (im.fixed_height_small && im.fixed_height_small.url) || thumb };
+  }
+
+  function render(items){
+    grid.innerHTML = '';
+    if(!items.length){ grid.innerHTML = '<div class="empty">No results.</div>'; return; }
+    items.forEach(function(g){
+      var p = pick(g);
+      if(!p.gif) return;
+      var img = document.createElement('img');
+      img.src = p.prev;
+      img.onclick = function(){
+        try{ HulkGif.sendGif(p.thumb, p.gif); showToast('Sent ✓'); }
+        catch(e){ showToast('Send failed'); }
+      };
+      grid.appendChild(img);
+    });
+  }
+
+  function api(path){
+    return 'https://api.giphy.com/v1/gifs/' + path + (path.indexOf('?')<0?'?':'&') + 'api_key=' + encodeURIComponent(KEY);
+  }
+
+  function search(term){
+    if(!KEY){ grid.innerHTML='<div class="empty">No API key.</div>'; return; }
+    var url = term ? api('search?q='+encodeURIComponent(term)+'&limit=30&rating=pg-13&bundle=messaging_non_clips')
+                   : api('trending?limit=30&rating=pg-13&bundle=messaging_non_clips');
+    var myReq = ++lastReq;
+    fetch(url).then(function(r){return r.json();}).then(function(d){
+      if(myReq!==lastReq) return;
+      render((d && d.data) || []);
+    }).catch(function(){ grid.innerHTML='<div class="empty">Network error.</div>'; });
+  }
+
+  q.addEventListener('input', function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){ search(q.value.trim()); }, 350);
+  });
+
+  // initial: trending
+  search('');
+  setTimeout(function(){ q.focus(); }, 300);
+</script>
+</body>
+</html>
