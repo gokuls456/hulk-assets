@@ -43,5 +43,26 @@
     "name": "ஹல்க் மீம்",
     "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_meme.png",
     "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_meme.svga"
+  },
+  {
+    "name": "My Pic 1",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic1.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic1.svga",
+    "emojiCategory": "HULK",
+    "style": "normal"
+  },
+  {
+    "name": "My Pic 2",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic2.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic2.svga",
+    "emojiCategory": "HULK",
+    "style": "normal"
+  },
+  {
+    "name": "My Pic 3",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic3.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic3.svga",
+    "emojiCategory": "HULK",
+    "style": "normal"
   }
 ]
