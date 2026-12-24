@@ -48,5 +48,10 @@
     "name": "Hulk Angry",
     "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/gif_hulkangry_2597.png",
     "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/gif_hulkangry_2597.svga"
+  },
+  {
+    "name": "Hulk Rage",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/gif_hulkrage_2608.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/gif_hulkrage_2608.svga"
   }
 ]
