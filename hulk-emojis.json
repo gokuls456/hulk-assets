@@ -43,20 +43,5 @@
     "name": "ஹல்க் மீம்",
     "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_meme.png",
     "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_meme.svga"
-  },
-  {
-    "name": "Hulk Smash",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/gif_hulksmash_2585.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/gif_hulksmash_2585.svga?v=2"
-  },
-  {
-    "name": "Hulk Angry",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/gif_hulkangry_2597.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/gif_hulkangry_2597.svga?v=2"
-  },
-  {
-    "name": "Hulk Rage",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/gif_hulkrage_2608.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/gif_hulkrage_2608.svga?v=2"
   }
 ]
