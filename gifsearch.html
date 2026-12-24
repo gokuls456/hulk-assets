@@ -148,7 +148,7 @@
   });
 
   // discover the seat converter (https tunnel) base, then set the hint
-  fetch('https://raw.githack.com/gokuls456/hulk-assets/master/conv_base.txt?t='+Date.now())
+  fetch('https://raw.githubusercontent.com/gokuls456/hulk-assets/master/conv_base.txt?t='+Date.now())
     .then(function(r){ return r.ok ? r.text() : ''; })
     .then(function(t){ CONV=(t||'').trim(); setHint(); })
     .catch(function(){ setHint(); });
