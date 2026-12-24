@@ -5,18 +5,8 @@
     "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/lion.svga"
   },
   {
-    "name": "வடிவேலு",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/vadivelu.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/vadivelu.svga"
-  },
-  {
-    "name": "காதல்",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/kaadhal.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/kaadhal.svga"
-  },
-  {
-    "name": "காமெடி",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/comedy.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/comedy.svga"
+    "name": "HULK",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/hulk_logo.png",
+    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets@master/hulk.svga"
   }
 ]
