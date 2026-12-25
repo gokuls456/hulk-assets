@@ -184,7 +184,6 @@
       var tc = d && d.pagination && d.pagination.total_count;
       if(items.length < LIMIT || (tc && offset >= tc)) done = true;  // reached the end
       loading = false;
-      maybeFill();   // keep loading if the first page didn't fill the screen
     }).catch(function(){
       loading = false;
       if(offset===0) grid.innerHTML='<div class="empty">Network error.</div>';
@@ -198,10 +197,15 @@
     fetchPage();
   }
 
-  // load the next page when scrolled near the bottom
-  function nearBottom(){ return window.innerHeight + window.scrollY >= document.body.offsetHeight - 700; }
-  function maybeFill(){ if(!done && !loading && nearBottom()) fetchPage(); }
-  window.addEventListener('scroll', maybeFill);
+  // load the next page ONLY on a genuine downward scroll near the bottom.
+  // (no auto-chaining after a fetch: images lay out async, so right after an
+  //  append the page looks short and would otherwise fire pages non-stop.)
+  function nearBottom(){ return window.innerHeight + window.scrollY >= document.body.offsetHeight - 400; }
+  window.addEventListener('scroll', function(){
+    if(done || loading) return;
+    if(window.scrollY < 80) return;     // ignore layout jitter before the user scrolls
+    if(nearBottom()) fetchPage();
+  });
 
   q.addEventListener('input', function(){
     clearTimeout(timer);
