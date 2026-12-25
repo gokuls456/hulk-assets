@@ -145,9 +145,7 @@
     });
   }
 
-  function render(items){
-    grid.innerHTML = '';
-    if(!items.length){ grid.innerHTML = '<div class="empty">No results.</div>'; return; }
+  function appendItems(items){
     items.forEach(function(g){
       var p = pick(g);
       if(!p.gif) return;
@@ -165,16 +163,45 @@
     return 'https://api.giphy.com/v1/gifs/' + path + (path.indexOf('?')<0?'?':'&') + 'api_key=' + encodeURIComponent(KEY);
   }
 
-  function search(term){
+  var LIMIT = 50;                 // Giphy's max per request
+  var curTerm = '', offset = 0, loading = false, done = false;
+
+  // fetch the NEXT page of the current term and append (infinite scroll)
+  function fetchPage(){
+    if(loading || done) return;
     if(!KEY){ grid.innerHTML='<div class="empty">No API key.</div>'; return; }
-    var url = term ? api('search?q='+encodeURIComponent(term)+'&limit=30&rating=pg-13&bundle=messaging_non_clips')
-                   : api('trending?limit=30&rating=pg-13&bundle=messaging_non_clips');
-    var myReq = ++lastReq;
-    fetch(url).then(function(r){return r.json();}).then(function(d){
-      if(myReq!==lastReq) return;
-      render((d && d.data) || []);
-    }).catch(function(){ grid.innerHTML='<div class="empty">Network error.</div>'; });
+    loading = true;
+    var path = curTerm
+      ? 'search?q='+encodeURIComponent(curTerm)+'&limit='+LIMIT+'&offset='+offset+'&rating=pg-13&bundle=messaging_non_clips'
+      : 'trending?limit='+LIMIT+'&offset='+offset+'&rating=pg-13&bundle=messaging_non_clips';
+    var myReq = lastReq;
+    fetch(api(path)).then(function(r){return r.json();}).then(function(d){
+      if(myReq!==lastReq){ loading=false; return; }   // a newer search replaced this
+      var items = (d && d.data) || [];
+      if(offset===0 && !items.length){ grid.innerHTML='<div class="empty">No results.</div>'; done=true; loading=false; return; }
+      appendItems(items);
+      offset += items.length;
+      var tc = d && d.pagination && d.pagination.total_count;
+      if(items.length < LIMIT || (tc && offset >= tc)) done = true;  // reached the end
+      loading = false;
+      maybeFill();   // keep loading if the first page didn't fill the screen
+    }).catch(function(){
+      loading = false;
+      if(offset===0) grid.innerHTML='<div class="empty">Network error.</div>';
+    });
   }
+
+  function search(term){
+    curTerm = term; offset = 0; done = false; loading = false;
+    lastReq++;                     // invalidate in-flight pages from the old term
+    grid.innerHTML = '';
+    fetchPage();
+  }
+
+  // load the next page when scrolled near the bottom
+  function nearBottom(){ return window.innerHeight + window.scrollY >= document.body.offsetHeight - 700; }
+  function maybeFill(){ if(!done && !loading && nearBottom()) fetchPage(); }
+  window.addEventListener('scroll', maybeFill);
 
   q.addEventListener('input', function(){
     clearTimeout(timer);
