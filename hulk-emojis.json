@@ -1,75 +1,89 @@
 [
-  {
-    "name": "Search GIF",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/search_tile.png",
-    "svga": "SEARCH"
-  },
-  {
-    "name": "LION",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.svga"
-  },
-  {
-    "name": "HULK",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_logo.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk.svga"
-  },
-  {
-    "name": "ஆறுதல்",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_console.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_console.svga"
-  },
-  {
-    "name": "இன்னும் எத்தனை கொடுமை",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_kodumai.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_kodumai.svga"
-  },
-  {
-    "name": "வடிவேலு",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_surprise.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_surprise.svga"
-  },
-  {
-    "name": "ஹல்க் கோபம்",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_angry.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_angry.svga"
-  },
-  {
-    "name": "சோகம்",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_sad.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_sad.svga"
-  },
-  {
-    "name": "ஹல்க் மீம்",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_meme.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_meme.svga"
-  },
-  {
-    "name": "My Pic 1",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic1.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic1.svga",
-    "emojiCategory": "HULK",
-    "style": "normal"
-  },
-  {
-    "name": "My Pic 2",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic2b.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic2b.svga",
-    "emojiCategory": "HULK",
-    "style": "normal"
-  },
-  {
-    "name": "My Pic 3",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic3.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic3.svga",
-    "emojiCategory": "HULK",
-    "style": "normal"
-  },
-  {
-    "name": "My Pic 4",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic4.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic4.svga",
-    "emojiCategory": "HULK",
-    "style": "normal"
-  }
+ {
+  "name": "Search GIF",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/search_tile.png",
+  "svga": "SEARCH"
+ },
+ {
+  "name": "LION",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.svga"
+ },
+ {
+  "name": "HULK",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_logo.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk.svga"
+ },
+ {
+  "name": "\u0b86\u0bb1\u0bc1\u0ba4\u0bb2\u0bcd",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_console.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_console.svga"
+ },
+ {
+  "name": "\u0b87\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bcd \u0b8e\u0ba4\u0bcd\u0ba4\u0ba9\u0bc8 \u0b95\u0bca\u0b9f\u0bc1\u0bae\u0bc8",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_kodumai.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_kodumai.svga"
+ },
+ {
+  "name": "\u0bb5\u0b9f\u0bbf\u0bb5\u0bc7\u0bb2\u0bc1",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_surprise.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_surprise.svga"
+ },
+ {
+  "name": "\u0bb9\u0bb2\u0bcd\u0b95\u0bcd \u0b95\u0bcb\u0baa\u0bae\u0bcd",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_angry.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_angry.svga"
+ },
+ {
+  "name": "\u0b9a\u0bcb\u0b95\u0bae\u0bcd",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_sad.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_sad.svga"
+ },
+ {
+  "name": "\u0bb9\u0bb2\u0bcd\u0b95\u0bcd \u0bae\u0bc0\u0bae\u0bcd",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_meme.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_meme.svga"
+ },
+ {
+  "name": "My Pic 1",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic1.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic1.svga",
+  "emojiCategory": "HULK",
+  "style": "normal"
+ },
+ {
+  "name": "My Pic 2",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic2b.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic2b.svga",
+  "emojiCategory": "HULK",
+  "style": "normal"
+ },
+ {
+  "name": "My Pic 3",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic3.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic3.svga",
+  "emojiCategory": "HULK",
+  "style": "normal"
+ },
+ {
+  "name": "My Pic 4",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic4.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mypic4.svga",
+  "emojiCategory": "HULK",
+  "style": "normal"
+ },
+ {
+  "name": "HULK Ring",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_ring.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_ring.svga",
+  "emojiCategory": "HULK",
+  "style": "normal"
+ },
+ {
+  "name": "HULK Text",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_text.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_text.svga",
+  "emojiCategory": "HULK",
+  "style": "normal"
+ }
 ]
