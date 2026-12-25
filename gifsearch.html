@@ -182,7 +182,7 @@
       appendItems(items);
       offset += items.length;
       var tc = d && d.pagination && d.pagination.total_count;
-      if(items.length < LIMIT || (tc && offset >= tc)) done = true;  // reached the end
+      if(items.length < LIMIT || (tc && offset >= tc) || offset >= 250) done = true;  // end / soft cap
       loading = false;
     }).catch(function(){
       loading = false;
@@ -197,14 +197,20 @@
     fetchPage();
   }
 
-  // load the next page ONLY on a genuine downward scroll near the bottom.
-  // (no auto-chaining after a fetch: images lay out async, so right after an
-  //  append the page looks short and would otherwise fire pages non-stop.)
+  // Load the next page ONLY on a genuine DOWNWARD user scroll near the bottom,
+  // throttled to once a second. As 50 images lay out, the masonry reflows and
+  // the WebView fires scroll events on its own; without the down-only + throttle
+  // guards those reflow events chain fetch after fetch ("loads non-stop"). The
+  // offset>=250 cap in fetchPage also makes it eventually stop.
+  var lastY = 0, cool = 0;
   function nearBottom(){ return window.innerHeight + window.scrollY >= document.body.offsetHeight - 400; }
   window.addEventListener('scroll', function(){
-    if(done || loading) return;
-    if(window.scrollY < 80) return;     // ignore layout jitter before the user scrolls
-    if(nearBottom()) fetchPage();
+    var y = window.scrollY;
+    if(done || loading || y < 80){ lastY = y; return; }
+    if(y <= lastY){ lastY = y; return; }   // only when the USER scrolls down
+    lastY = y;
+    if(Date.now() < cool) return;          // throttle: at most one page / second
+    if(nearBottom()){ cool = Date.now() + 1000; fetchPage(); }
   });
 
   q.addEventListener('input', function(){
