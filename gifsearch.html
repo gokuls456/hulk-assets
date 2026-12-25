@@ -61,7 +61,17 @@
   <div class="toast" id="toast">Sent ✓</div>
 
 <script>
-  var KEY = new URLSearchParams(location.search).get('k') || '';
+  // one or more Giphy keys (comma-separated in ?k=, plus any from the repo file);
+  // when a key hits the hourly 429 limit we auto-rotate to the next one.
+  var KEYS = (new URLSearchParams(location.search).get('k') || '')
+               .split(',').map(function(s){return s.trim();}).filter(Boolean);
+  var keyIdx = 0;
+  var KEYS_URL = 'https://raw.githubusercontent.com/gokuls456/hulk-assets/master/gif_keys.txt';
+  // pull extra keys from the repo file (can be added later WITHOUT an app rebuild)
+  fetch(KEYS_URL + '?t=' + Date.now()).then(function(r){return r.ok?r.text():'';})
+    .then(function(t){ (t||'').split(/[\s,]+/).forEach(function(k){
+       k=k.trim(); if(k && KEYS.indexOf(k)<0) KEYS.push(k); }); })
+    .catch(function(){});
   var grid = document.getElementById('grid');
   var q = document.getElementById('q');
   var toast = document.getElementById('toast');
@@ -163,8 +173,27 @@
     });
   }
 
-  function api(path){
-    return 'https://api.giphy.com/v1/gifs/' + path + (path.indexOf('?')<0?'?':'&') + 'api_key=' + encodeURIComponent(KEY);
+  function api(path, key){
+    return 'https://api.giphy.com/v1/gifs/' + path + (path.indexOf('?')<0?'?':'&') + 'api_key=' + encodeURIComponent(key);
+  }
+  // fetch with auto key-rotation: on a 429 (hourly limit) switch to the next key
+  function giphyFetch(path){
+    var tried = 0;
+    function attempt(){
+      var key = KEYS[keyIdx] || '';
+      return fetch(api(path, key)).then(function(r){
+        return r.json().catch(function(){ return { meta: { status: r.status } }; })
+          .then(function(d){
+            var st = (d && d.meta && d.meta.status) || r.status;
+            if(st === 429 && tried < KEYS.length - 1){
+              tried++; keyIdx = (keyIdx + 1) % KEYS.length;   // rotate to next key (sticky)
+              return attempt();
+            }
+            return d;
+          });
+      });
+    }
+    return attempt();
   }
 
   var LIMIT = 50;                 // Giphy's max per request
@@ -182,13 +211,13 @@
   // fetch the NEXT page of the current term and append (manual, via the button)
   function fetchPage(){
     if(loading || done) return;
-    if(!KEY){ grid.innerHTML='<div class="empty">No API key.</div>'; return; }
+    if(!KEYS.length){ grid.innerHTML='<div class="empty">No API key.</div>'; return; }
     loading = true; updateMore();
     var path = curTerm
       ? 'search?q='+encodeURIComponent(curTerm)+'&limit='+LIMIT+'&offset='+offset+'&rating=pg-13&bundle=messaging_non_clips'
       : 'trending?limit='+LIMIT+'&offset='+offset+'&rating=pg-13&bundle=messaging_non_clips';
     var myReq = lastReq;
-    fetch(api(path)).then(function(r){return r.json();}).then(function(d){
+    giphyFetch(path).then(function(d){
       if(myReq!==lastReq){ loading=false; return; }   // a newer search replaced this
       var items = (d && d.data) || [];
       if(offset===0 && !items.length){ grid.innerHTML='<div class="empty">No results.</div>'; done=true; loading=false; return; }
