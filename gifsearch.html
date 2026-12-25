@@ -35,6 +35,9 @@
   .toast.busy{background:#2a7fff;color:#fff}
   .toast.err{background:#ff5a5a;color:#fff}
   .brand{color:#5a6069;font-size:10px;text-align:center;padding:0 0 14px}
+  #more{display:none;width:calc(100% - 24px);margin:0 12px 18px;padding:14px;border:none;
+        border-radius:12px;background:#1f7a46;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  #more:disabled{background:#2a2f36;color:#8a9099}
   .hbar{display:flex;align-items:center;gap:9px;padding:0 2px 10px}
   .hlogo{width:28px;height:28px;border-radius:50%;flex:none}
   .htitle{font-size:17px;font-weight:800;color:#36c26b;letter-spacing:.3px}
@@ -53,6 +56,7 @@
     <div class="hint" id="hint">Loading…</div>
   </div>
   <div id="grid"></div>
+  <button id="more">Load more GIFs</button>
   <div class="brand">Powered by GIPHY</div>
   <div class="toast" id="toast">Sent ✓</div>
 
@@ -165,12 +169,21 @@
 
   var LIMIT = 50;                 // Giphy's max per request
   var curTerm = '', offset = 0, loading = false, done = false;
+  var moreBtn = document.getElementById('more');
 
-  // fetch the NEXT page of the current term and append (infinite scroll)
+  // button shows only when there ARE results and more can be loaded
+  function updateMore(){
+    moreBtn.disabled = loading;
+    moreBtn.textContent = loading ? 'Loading…' : 'Load more GIFs';
+    moreBtn.style.display = (offset > 0 && !done) ? 'block' : 'none';
+  }
+  moreBtn.onclick = function(){ fetchPage(); };
+
+  // fetch the NEXT page of the current term and append (manual, via the button)
   function fetchPage(){
     if(loading || done) return;
     if(!KEY){ grid.innerHTML='<div class="empty">No API key.</div>'; return; }
-    loading = true;
+    loading = true; updateMore();
     var path = curTerm
       ? 'search?q='+encodeURIComponent(curTerm)+'&limit='+LIMIT+'&offset='+offset+'&rating=pg-13&bundle=messaging_non_clips'
       : 'trending?limit='+LIMIT+'&offset='+offset+'&rating=pg-13&bundle=messaging_non_clips';
@@ -182,10 +195,10 @@
       appendItems(items);
       offset += items.length;
       var tc = d && d.pagination && d.pagination.total_count;
-      if(items.length < LIMIT || (tc && offset >= tc) || offset >= 250) done = true;  // end / soft cap
-      loading = false;
+      if(items.length < LIMIT || (tc && offset >= tc)) done = true;  // reached the end
+      loading = false; updateMore();
     }).catch(function(){
-      loading = false;
+      loading = false; updateMore();
       if(offset===0) grid.innerHTML='<div class="empty">Network error.</div>';
     });
   }
@@ -194,24 +207,9 @@
     curTerm = term; offset = 0; done = false; loading = false;
     lastReq++;                     // invalidate in-flight pages from the old term
     grid.innerHTML = '';
+    updateMore();                  // hide the button until the first page lands
     fetchPage();
   }
-
-  // Load the next page ONLY on a genuine DOWNWARD user scroll near the bottom,
-  // throttled to once a second. As 50 images lay out, the masonry reflows and
-  // the WebView fires scroll events on its own; without the down-only + throttle
-  // guards those reflow events chain fetch after fetch ("loads non-stop"). The
-  // offset>=250 cap in fetchPage also makes it eventually stop.
-  var lastY = 0, cool = 0;
-  function nearBottom(){ return window.innerHeight + window.scrollY >= document.body.offsetHeight - 400; }
-  window.addEventListener('scroll', function(){
-    var y = window.scrollY;
-    if(done || loading || y < 80){ lastY = y; return; }
-    if(y <= lastY){ lastY = y; return; }   // only when the USER scrolls down
-    lastY = y;
-    if(Date.now() < cool) return;          // throttle: at most one page / second
-    if(nearBottom()){ cool = Date.now() + 1000; fetchPage(); }
-  });
 
   q.addEventListener('input', function(){
     clearTimeout(timer);
