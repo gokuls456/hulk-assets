@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>GIF Search</title>
+<title>HULK GIFs</title>
 <style>
   :root{color-scheme:dark}
   *{box-sizing:border-box}
@@ -35,10 +35,17 @@
   .toast.busy{background:#2a7fff;color:#fff}
   .toast.err{background:#ff5a5a;color:#fff}
   .brand{color:#5a6069;font-size:10px;text-align:center;padding:0 0 14px}
+  .hbar{display:flex;align-items:center;gap:9px;padding:0 2px 10px}
+  .hlogo{width:28px;height:28px;border-radius:50%;flex:none}
+  .htitle{font-size:17px;font-weight:800;color:#36c26b;letter-spacing:.3px}
 </style>
 </head>
 <body>
   <div class="top">
+    <div class="hbar">
+      <img class="hlogo" src="https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_logo.png" alt="HULK">
+      <span class="htitle">HULK GIFs</span>
+    </div>
     <div class="row">
       <input id="q" placeholder="Search GIFs… (hulk, goku, happy)" autocomplete="off">
       <button class="x" onclick="closeDlg()">Close</button>
@@ -177,7 +184,10 @@
   // discover the seat converter (https tunnel) base, then set the hint
   fetch('https://raw.githubusercontent.com/gokuls456/hulk-assets/master/conv_base.txt?t='+Date.now())
     .then(function(r){ return r.ok ? r.text() : ''; })
-    .then(function(t){ CONV=(t||'').trim(); setHint(); })
+    .then(function(t){ CONV=(t||'').trim(); setHint();
+      // pre-warm the converter the moment the sheet opens, so it's already
+      // awake (no cold-start) by the time a GIF is tapped
+      if(CONV){ fetch(CONV+'/ping').catch(function(){}); } })
     .catch(function(){ setHint(); });
   setHint();
 
