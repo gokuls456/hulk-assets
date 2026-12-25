@@ -74,15 +74,15 @@
  },
  {
   "name": "HULK Ring",
-  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_ring.png",
-  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_ring.svga",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_ring2.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_ring2.svga",
   "emojiCategory": "HULK",
   "style": "normal"
  },
  {
-  "name": "HULK Text",
-  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_text.png",
-  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_text.svga",
+  "name": "HULK \ud83d\udd25",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_fire.png",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_fire.svga",
   "emojiCategory": "HULK",
   "style": "normal"
  }
