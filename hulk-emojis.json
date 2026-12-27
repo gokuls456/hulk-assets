@@ -20,32 +20,12 @@
   "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk.svga"
  },
  {
-  "name": "\u0b86\u0bb1\u0bc1\u0ba4\u0bb2\u0bcd",
-  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_console.png",
-  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_console.svga"
- },
- {
-  "name": "\u0b87\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bcd \u0b8e\u0ba4\u0bcd\u0ba4\u0ba9\u0bc8 \u0b95\u0bca\u0b9f\u0bc1\u0bae\u0bc8",
-  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_kodumai.png",
-  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_kodumai.svga"
- },
- {
-  "name": "\u0bb5\u0b9f\u0bbf\u0bb5\u0bc7\u0bb2\u0bc1",
-  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_surprise.png",
-  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_surprise.svga"
- },
- {
-  "name": "\u0bb9\u0bb2\u0bcd\u0b95\u0bcd \u0b95\u0bcb\u0baa\u0bae\u0bcd",
+  "name": "ஹல்க் கோபம்",
   "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_angry.png",
   "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_angry.svga"
  },
  {
-  "name": "\u0b9a\u0bcb\u0b95\u0bae\u0bcd",
-  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_sad.png",
-  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/vad_sad.svga"
- },
- {
-  "name": "\u0bb9\u0bb2\u0bcd\u0b95\u0bcd \u0bae\u0bc0\u0bae\u0bcd",
+  "name": "ஹல்க் மீம்",
   "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_meme.png",
   "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_meme.svga"
  },
@@ -85,14 +65,14 @@
   "style": "normal"
  },
  {
-  "name": "HULK \ud83d\udd25",
+  "name": "HULK 🔥",
   "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_fire.png",
   "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_fire.svga",
   "emojiCategory": "HULK",
   "style": "normal"
  },
  {
-  "name": "HULK \ud83c\udfac",
+  "name": "HULK 🎬",
   "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulkvid2.gif",
   "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulkvid2.svga",
   "emojiCategory": "HULK",
