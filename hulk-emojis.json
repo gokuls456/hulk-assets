@@ -5,6 +5,11 @@
   "svga": "SEARCH"
  },
  {
+  "name": "Mic Boost",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/mic_tile.png",
+  "svga": "MICGAIN"
+ },
+ {
   "name": "LION",
   "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.png",
   "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.svga"
