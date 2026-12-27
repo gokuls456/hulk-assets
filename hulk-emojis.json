@@ -10,6 +10,11 @@
   "svga": "MICGAIN"
  },
  {
+  "name": "Music Control",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/music_tile.png",
+  "svga": "MUSICCTL"
+ },
+ {
   "name": "LION",
   "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.png",
   "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.svga"
