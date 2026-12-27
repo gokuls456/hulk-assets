@@ -85,5 +85,12 @@
   "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulk_fire.svga",
   "emojiCategory": "HULK",
   "style": "normal"
+ },
+ {
+  "name": "HULK \ud83c\udfac",
+  "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulkvideo.gif",
+  "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulkvideo.svga",
+  "emojiCategory": "HULK",
+  "style": "normal"
  }
 ]
