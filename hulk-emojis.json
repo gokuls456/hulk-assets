@@ -15,6 +15,11 @@
     "svga": "MUSICCTL"
   },
   {
+    "name": "Soundpad",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/sound_tile.png",
+    "svga": "SOUNDPAD"
+  },
+  {
     "name": "Entrance",
     "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/entry_tile.png",
     "svga": "ENTRYFX"

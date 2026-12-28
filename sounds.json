@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Airhorn",
+    "file": "airhorn.wav",
+    "emoji": "📢"
+  },
+  {
+    "name": "Applause",
+    "file": "applause.wav",
+    "emoji": "👏"
+  },
+  {
+    "name": "Ding",
+    "file": "ding.wav",
+    "emoji": "✅"
+  },
+  {
+    "name": "Buzzer",
+    "file": "buzzer.wav",
+    "emoji": "❌"
+  },
+  {
+    "name": "Drumroll",
+    "file": "drumroll.wav",
+    "emoji": "🥁"
+  },
+  {
+    "name": "Laser",
+    "file": "laser.wav",
+    "emoji": "🔫"
+  }
+]
