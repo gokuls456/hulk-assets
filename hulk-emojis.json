@@ -25,6 +25,16 @@
     "svga": "ENTRYFX"
   },
   {
+    "name": "Voice FX",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/voice_tile.png",
+    "svga": "VOICEFX"
+  },
+  {
+    "name": "Party",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/party_tile.png",
+    "svga": "PARTY"
+  },
+  {
     "name": "LION",
     "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.png",
     "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.svga"
