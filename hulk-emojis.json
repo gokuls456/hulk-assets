@@ -40,6 +40,11 @@
 "svga": "LINES"
 },
 {
+"name": "Truth or Dare",
+"image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/tod_tile.png",
+"svga": "TRUTHDARE"
+},
+{
 "name": "LION",
 "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.png",
 "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.svga"
