@@ -1,66 +1,88 @@
 {
-"fx": [
-{
-"e": "🎉",
-"l": "Confetti",
-"n": "CONFETTI"
-},
-{
-"e": "🎆",
-"l": "Fireworks",
-"n": "FIREWORKS"
-},
-{
-"e": "❤️",
-"l": "Hearts",
-"n": "LOVE"
-},
-{
-"e": "⭐",
-"l": "Stars",
-"n": "STARS"
-},
-{
-"e": "🔥",
-"l": "Fire",
-"n": "FIRE"
-},
-{
-"e": "👏",
-"l": "Applause",
-"n": "APPLAUSE"
-}
-],
-"cats": [
-{
-"k": "funny",
-"e": "😂",
-"l": "Funny"
-},
-{
-"k": "feelgood",
-"e": "🌟",
-"l": "Feel Good"
-},
-{
-"k": "sad",
-"e": "💔",
-"l": "Sad"
-},
-{
-"k": "flirty",
-"e": "😉",
-"l": "Flirty"
-},
-{
-"k": "pickup",
-"e": "💘",
-"l": "Pickup"
-},
-{
-"k": "tanglish",
-"e": "🥰",
-"l": "Tanglish"
-}
-]
+ "fx": [
+  {
+   "e": "🎉",
+   "l": "Confetti",
+   "n": "CONFETTI"
+  },
+  {
+   "e": "🎆",
+   "l": "Fireworks",
+   "n": "FIREWORKS"
+  },
+  {
+   "e": "❤️",
+   "l": "Hearts",
+   "n": "LOVE"
+  },
+  {
+   "e": "⭐",
+   "l": "Stars",
+   "n": "STARS"
+  },
+  {
+   "e": "🔥",
+   "l": "Fire",
+   "n": "FIRE"
+  },
+  {
+   "e": "👏",
+   "l": "Applause",
+   "n": "APPLAUSE"
+  }
+ ],
+ "cats": [
+  {
+   "k": "funny",
+   "e": "😂",
+   "l": "Funny"
+  },
+  {
+   "k": "feelgood",
+   "e": "🌟",
+   "l": "Feel Good"
+  },
+  {
+   "k": "sad",
+   "e": "💔",
+   "l": "Sad"
+  },
+  {
+   "k": "flirty",
+   "e": "😉",
+   "l": "Flirty"
+  },
+  {
+   "k": "pickup",
+   "e": "💘",
+   "l": "Pickup"
+  },
+  {
+   "k": "tanglish",
+   "e": "🥰",
+   "l": "Tanglish"
+  }
+ ],
+ "td": [
+  {
+   "k": "truth",
+   "e": "🤔",
+   "l": "Truth"
+  },
+  {
+   "k": "dare",
+   "e": "🔥",
+   "l": "Dare"
+  },
+  {
+   "k": "ftruth",
+   "e": "😏",
+   "l": "Flirty Truth"
+  },
+  {
+   "k": "fdare",
+   "e": "💋",
+   "l": "Flirty Dare"
+  }
+ ]
 }
