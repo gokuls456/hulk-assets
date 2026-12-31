@@ -112,30 +112,5 @@
     "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/hulkvid2.gif",
     "emojiCategory": "HULK",
     "style": "normal"
-  },
-  {
-    "name": "💥 Blast",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/fx_1598356842645991.png",
-    "svga": "http://static.funshareapp.com/atlas_op_common_file/1598356842645991.svga"
-  },
-  {
-    "name": "🌟 Burst",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/fx_1598356843878348.png",
-    "svga": "http://static.funshareapp.com/atlas_op_common_file/1598356843878348.svga"
-  },
-  {
-    "name": "😷 Mask",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/fx_1604903119519193.png",
-    "svga": "http://static.funshareapp.com/atlas_op_common_file/1604903119519193.svga"
-  },
-  {
-    "name": "❤️ Heart",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/fx_1604903503259395.png",
-    "svga": "http://static.funshareapp.com/atlas_op_common_file/1604903503259395.svga"
-  },
-  {
-    "name": "✋ Wave",
-    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/fx_1604903507260023.png",
-    "svga": "http://static.funshareapp.com/atlas_op_common_file/1604903507260023.svga"
   }
 ]
