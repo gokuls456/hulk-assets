@@ -45,9 +45,14 @@
     "svga": "ENTRYFX"
   },
   {
+    "name": "⚡ BYPASS",
+    "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.png",
+    "svga": "https://static.funshareapp.com@cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.svga"
+  },
+  {
     "name": "✅ YO TEST",
     "image": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/lion.png",
-    "svga": "https://cdn.jsdelivr.net/gh/gokuls456/hulk-assets/tiny.webp"
+    "svga": "http://static.funshareapp.com/atlas_op_common_file/1598356842645991.svga"
   },
   {
     "name": "LION",
